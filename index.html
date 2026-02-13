@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Event Feedback</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background: #f0f0f0;
+}
+form {
+    background: #fff;
+    padding: 20px;
+    width: 360px;
+    margin: auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+input, textarea, select, button {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 15px 0;
+    box-sizing: border-box;
+}
+textarea {
+    height: 80px;
+    resize: none;
+}
+.error {
+    color: red;
+    font-size: 12px;
+}
+button {
+    background-color: #D9D141;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+button:hover {
+    background-color: #B0A821;
+}
+label.checkbox-label {
+    display: flex;
+    align-items: center;
+}
+label.checkbox-label input {
+    width: auto;
+    margin-right: 10px;
+}
+</style>
+</head>
+<body>
+
+<form onsubmit="return validate()">
+<h2>Event Feedback</h2>
+
+<label>Student ID</label>
+<input type="text" id="sid">
+<div id="e1" class="error"></div>
+
+<label>Rating (1-5)</label>
+<input type="number" id="rate" min="1" max="5">
+<div id="e2" class="error"></div>
+
+<label>Select Event</label>
+<select id="event">
+  <option value="">--Select an event--</option>
+  <option value="Tech Fest">Tech Fest</option>
+  <option value="Sports Day">Sports Day</option>
+  <option value="Cultural Night">Cultural Night</option>
+  <option value="Workshop on AI">Workshop on AI</option>
+</select>
+<div id="e0" class="error"></div>
+
+<label>Feedback</label>
+<textarea id="fb" placeholder="Write your feedback here"></textarea>
+<div id="e3" class="error"></div>
+
+<label>Email (optional)</label>
+<input type="text" id="mail">
+<div id="e4" class="error"></div>
+
+<label class="checkbox-label">
+    <input type="checkbox" id="tc"> I agree to provide my personal data (Student ID and email) for event feedback purposes
+</label>
+<div id="e5" class="error"></div>
+
+<button type="submit">Submit</button>
+</form>
+
+<script>
+function validate() {
+    let sid = document.getElementById("sid").value.trim()
+    let rate = document.getElementById("rate").value
+    let event = document.getElementById("event").value
+    let fb = document.getElementById("fb").value.trim()
+    let mail = document.getElementById("mail").value.trim()
+    let tc = document.getElementById("tc").checked
+
+    let e0 = document.getElementById("e0")
+    let e1 = document.getElementById("e1")
+    let e2 = document.getElementById("e2")
+    let e3 = document.getElementById("e3")
+    let e4 = document.getElementById("e4")
+    let e5 = document.getElementById("e5")
+
+    e0.innerText = e1.innerText = e2.innerText = e3.innerText = e4.innerText = e5.innerText = ""
+    let ok = true
+
+    if(sid.length != 6 || isNaN(sid)) {
+        e1.innerText = "Student ID must be 6 digits"
+        ok = false
+    }
+    if(rate < 1 || rate > 5) {
+        e2.innerText = "Rating must be between 1-5"
+        ok = false
+    }
+    if(event === "") {
+        e0.innerText = "Please select an event"
+        ok = false
+    }
+    if(fb.length < 15) {
+        e3.innerText = "Feedback too short"
+        ok = false
+    }
+    if(rate <= 2 && fb.length < 30) {
+        e3.innerText = "Low rating requires detailed feedback"
+        ok = false
+    }
+    if(mail != "" && !mail.includes("@")) {
+        e4.innerText = "Invalid email"
+        ok = false
+    }
+    if(!tc) {
+        e5.innerText = "You must agree to provide personal data"
+        ok = false
+    }
+
+    if(ok) alert("Feedback submitted successfully")
+    return ok
+}
+</script>
+
+</body>
+</html>
